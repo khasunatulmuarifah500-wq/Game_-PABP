@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pohon Iman EduQuest - Syu'abul Iman (SMA Kelas X)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Family Google Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldCustom: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        amberCustom: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #064e3b 50%, #022c22 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            user-select: none;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Pulse & Animations */
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.6)); }
+            50% { filter: drop-shadow(0 0 25px rgba(52, 211, 153, 0.9)); }
+        }
+
+        .tree-glow {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        /* Smooth Card Shake Animation for Wrong Answers */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s infinite ease-in-out;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.5);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.8);
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen overflow-x-hidden">
+
+    <!-- TOP AUDIO & CONTROL BAR (Global Header) -->
+    <header class="w-full max-w-6xl mx-auto px-4 pt-4 flex justify-between items-center z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shadow-lg">
+                <i class="fa-solid font-bold fa-tree text-xl"></i>
+            </div>
+            <div>
+                <h1 class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">EduQuest</h1>
+                <p class="text-xs text-emerald-400 font-semibold tracking-wider uppercase">Syu'abul Iman Fase F (SMA)</p>
+            </div>
+        </div>
+
+        <!-- Global Buttons (Audio toggle & Exit) -->
+        <div class="flex items-center gap-3">
+            <button id="btn-audio-toggle" onclick="toggleAudio()" class="glass-card hover:bg-white/10 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition duration-200 border border-white/20 active:scale-95 shadow-md">
+                <i id="audio-icon" class="fa-solid fa-volume-high text-emerald-400"></i>
+                <span id="audio-label" class="hidden sm:inline">SFX ON</span>
+            </button>
+
+            <button id="btn-global-home" onclick="showExitModal()" class="hidden glass-card hover:bg-red-500/20 text-red-300 hover:text-red-100 px-3 py-2 rounded-xl text-sm font-semibold transition duration-200 border border-red-500/30 active:scale-95">
+                <i class="fa-solid fa-house"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="w-full max-w-6xl mx-auto px-4 py-6 flex-grow flex items-center justify-center">
+
+        <!-- 1. MAIN MENU SCREEN -->
+        <section id="screen-menu" class="w-full max-w-3xl glass-panel rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden transition-all duration-300">
+            <!-- Background Decorative Ornaments -->
+            <div class="absolute -top-12 -left-12 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -right-12 w-40 h-40 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="inline-block p-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 mb-4 animate-float">
+                <i class="fa-solid fa-seedling text-5xl sm:text-6xl text-emerald-400"></i>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white mb-3 tracking-tight">
+                Pohon Iman <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">EduQuest</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
+                Menumbuhkan Cabang Kebaikan melalui pemahaman <span class="text-emerald-300 font-semibold">77 Cabang Syu'abul Iman</span> (Kurikulum Merdeka - Fase F). Tempatkan cabang amalan ke ranah yang tepat!
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-6">
+                <button onclick="switchScreen('screen-simulasi'); startNewGame();" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-display font-extrabold text-lg py-4 px-6 rounded-2xl shadow-lg shadow-emerald-900/40 hover:shadow-emerald-500/30 transition transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-play text-xl"></i>
+                    <span>MULAI GAME</span>
+                </button>
+
+                <button onclick="switchScreen('screen-materi')" class="w-full glass-card hover:bg-white/15 text-white font-display font-bold text-lg py-4 px-6 rounded-2xl transition border border-white/20 hover:border-emerald-400/50 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-book-open text-emerald-400"></i>
+                    <span>MATERI & CP FASE F</span>
+                </button>
+            </div>
+
+            <button onclick="openGuideModal()" class="text-xs sm:text-sm text-slate-400 hover:text-emerald-300 transition flex items-center gap-2 mx-auto">
+                <i class="fa-solid fa-circle-info"></i> Petunjuk Permainan & Skor
+            </button>
+        </section>
+
+        <!-- 2. MATERI SCREEN -->
+        <section id="screen-materi" class="hidden w-full glass-panel rounded-3xl p-6 sm:p-8 transition-all duration-300 max-w-4xl">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+                <div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-3">
+                        <i class="fa-solid fa-book-bookmark text-emerald-400"></i>
+                        Materi & CP: Syu'abul Iman
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Kurikulum Merdeka - PAI & Budi Pekerti (Fase F SMA)</p>
+                </div>
+                <button onclick="switchScreen('screen-menu')" class="glass-card hover:bg-white/20 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+            </div>
+
+            <div class="space-y-6 text-slate-200 text-sm sm:text-base max-h-[65vh] overflow-y-auto pr-2">
+                
+                <!-- SEKSI KHUSUS: CAPAIAN PEMBELAJARAN (CP) FASE F -->
+                <div class="glass-card p-5 rounded-2xl border-2 border-emerald-400/50 bg-emerald-950/20">
+                    <h3 class="font-display text-lg font-bold text-emerald-300 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+                        Capaian Pembelajaran (CP) & Elemen Kurikulum Fase F
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="bg-slate-900/60 p-3.5 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-layer-group"></i> Elemen Akidah
+                            </h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                Peserta didik mampu menganalisis <strong>77 cabang keimanan (Syu'abul Iman)</strong>, memahami hakikat dan hirarkinya, serta menerapkannya dalam kehidupan sehari-hari untuk membenteng akhlak pribadi dan sosial di tengah dinamika masyarakat modern.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/60 p-3.5 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-teal-300 mb-1 flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-quran"></i> Elemen Akhlak & Muamalah
+                            </h4>
+                            <p class="text-slate-300 leading-relaxed">
+                                Peserta didik mampu mengintegrasikan tiga ranah iman (Hati, Lisan, dan Perbuatan) sebagai fondasi karakter kesalehan individual serta kesalehan sosial berbangsa dan bernegara.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengertian -->
+                <div class="glass-card p-5 rounded-2xl border-l-4 border-l-emerald-400">
+                    <h3 class="font-display text-lg font-bold text-emerald-300 mb-2">1. Pengertian Syu'abul Iman</h3>
+                    <p class="leading-relaxed text-slate-300">
+                        Secara bahasa, <strong>Syu'ab</strong> berarti cabang, dan <strong>Al-Iman</strong> berarti kepercayaan atau keyakinan. 
+                        Menurut istilah, Syu'abul Iman adalah <em>cabang-cabang keimanan</em> yang terdiri dari **77 cabang kebaikan** yang harus dimiliki, diucapkan, dan diamalkan oleh setiap muslim sebagai bukti kesempurnaan imannya.
+                    </p>
+                </div>
+
+                <!-- 3 Ranah Utama -->
+                <div class="space-y-4">
+                    <h3 class="font-display text-lg font-bold text-amber-300">2. Tiga Dimensi Ranah Keimanan</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Ranah 1 -->
+                        <div class="bg-gradient-to-b from-blue-900/40 to-slate-900/60 p-4 rounded-2xl border border-blue-500/30">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg mb-3">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <h4 class="font-bold text-blue-300 text-base mb-1">Ma'rifatun bil Qalbi</h4>
+                            <p class="text-xs text-blue-200/80 mb-2 font-semibold">Keyakinan & Niat Hati (30 Cabang)</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Berhubungan dengan aqidah, keikhlasan, rasa takut (khauf), harapan (raja'), serta penataan niat dalam hati.
+                            </p>
+                        </div>
+
+                        <!-- Ranah 2 -->
+                        <div class="bg-gradient-to-b from-amber-900/40 to-slate-900/60 p-4 rounded-2xl border border-amber-500/30">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg mb-3">
+                                <i class="fa-solid fa-comment-dots"></i>
+                            </div>
+                            <h4 class="font-bold text-amber-300 text-base mb-1">Iqrarun bil Lisan</h4>
+                            <p class="text-xs text-amber-200/80 mb-2 font-semibold">Ucapan & Lisan (7 Cabang)</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Berhubungan dengan ucapan lisan seperti membaca kalimat thayyibah, Al-Qur'an, berzikir, dan menjaga lisan dari perkataan buruk.
+                            </p>
+                        </div>
+
+                        <!-- Ranah 3 -->
+                        <div class="bg-gradient-to-b from-emerald-900/40 to-slate-900/60 p-4 rounded-2xl border border-emerald-500/30">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg mb-3">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <h4 class="font-bold text-emerald-300 text-base mb-1">'Amalun bil Arkan</h4>
+                            <p class="text-xs text-emerald-200/80 mb-2 font-semibold">Perbuatan Anggota Badan (40 Cabang)</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Berhubungan dengan amalan nyata anggota tubuh, seperti ibadah fisik (shalat, puasa), menyingkirkan duri dari jalan, dan menolong sesama.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dalil / Quotes -->
+                <div class="glass-card p-5 rounded-2xl border border-teal-500/30 text-center">
+                    <p class="italic text-emerald-200 text-sm mb-2">
+                        "Iman itu mempunyai 70 lebih (atau 60 lebih) cabang. Yang paling utama ialah ucapan Laa Ilaaha Illallah dan yang paling rendah ialah menyingkirkan rintangan dari jalan. Dan rasa malu adalah salah satu cabang dari iman."
+                    </p>
+                    <p class="text-xs text-slate-400 font-semibold">(HR. Muslim dari Abu Hurairah r.a.)</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex justify-end">
+                <button onclick="switchScreen('screen-simulasi'); startNewGame();" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3 rounded-xl transition flex items-center gap-2 shadow-lg">
+                    <span>Lanjut ke Game Simulasi</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. GAME SIMULASI SCREEN -->
+        <section id="screen-simulasi" class="hidden w-full flex flex-col gap-4">
+            
+            <!-- Dashboard Info Game (Skor, Nyawa, Timer, Combo) -->
+            <div class="w-full glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-white/10">
+                <!-- Level / Progress -->
+                <div class="flex items-center gap-3">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Soal:</div>
+                    <div class="text-lg font-extrabold text-emerald-400" id="game-progress">1 / 10</div>
+                </div>
+
+                <!-- Score & Combo -->
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/40 px-3 py-1.5 rounded-xl">
+                        <i class="fa-solid fa-star text-amber-400"></i>
+                        <span class="text-xs text-slate-300 font-semibold">Skor:</span>
+                        <span id="game-score" class="font-display font-black text-xl text-amber-300">0</span>
+                    </div>
+
+                    <div id="combo-badge" class="hidden animate-bounce bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg text-xs font-extrabold shadow-md">
+                        <i class="fa-solid fa-bolt"></i> <span id="combo-count">2x</span> Combo!
+                    </div>
+                </div>
+
+                <!-- Health / Hearts & Timer -->
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-1 text-red-400 text-lg" id="game-hearts">
+                        <i class="fa-solid fa-heart"></i>
+                        <i class="fa-solid fa-heart"></i>
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+
+                    <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
+                        <i class="fa-solid fa-clock text-teal-400"></i>
+                        <span id="game-timer" class="font-mono font-bold text-lg text-teal-300">15s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULASI VISUAL POHON & RANAH DROPOUT ZONES -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                
+                <!-- Sisi Kiri / Atas: Kartu Perilaku (Pertanyaan) -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-5 flex flex-col justify-between border border-white/10">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                <i class="fa-solid fa-seedling mr-1"></i> Cabang Amalan Kebaikan
+                            </span>
+                            <span class="text-xs text-slate-400">Klik / Tap Ranah yang Sesuai</span>
+                        </div>
+
+                        <!-- Card Pertanyaan -->
+                        <div id="quest-card" class="glass-card p-6 rounded-2xl border-2 border-emerald-400/40 text-center relative overflow-hidden transition-all duration-300">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 flex items-center justify-center mx-auto mb-3 shadow-lg font-bold text-xl">
+                                <i id="quest-icon" class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <h3 id="quest-text" class="font-display text-lg sm:text-xl font-bold text-white mb-2 leading-snug">
+                                "Membuang duri atau sampah kecil dari tengah jalan raya."
+                            </h3>
+                            <p class="text-xs text-slate-400">Termasuk cabang iman dalam ranah manakah amalan di atas?</p>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Interaksi -->
+                    <div class="mt-4 text-center">
+                        <p class="text-xs text-slate-400 italic">
+                            <i class="fa-solid fa-hand-pointer text-emerald-400 mr-1"></i> Pilihlah cabang pohon di sebelah kanan yang menurutmu paling tepat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Visual Pohon Iman & 3 Zona Cabang -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-5 flex flex-col justify-between border border-white/10 relative overflow-hidden">
+                    
+                    <div class="text-center mb-3">
+                        <h4 class="font-display font-extrabold text-white text-base">Pohon Iman EduQuest</h4>
+                        <p class="text-xs text-slate-400">Tumbuhkan cabang kebaikan dengan menempatkan kartu ke ranah yang benar</p>
+                    </div>
+
+                    <!-- Visual Pohon & Container 3 Ranah -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-auto z-10">
+                        
+                        <!-- Cabang 1: Hati -->
+                        <button onclick="submitAnswer('HATI')" class="group glass-card hover:bg-blue-900/40 border-2 border-blue-500/40 hover:border-blue-400 p-4 rounded-2xl transition-all text-center flex flex-col items-center justify-center gap-2 active:scale-95 shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-blue-300 text-sm">Ma'rifatun bil Qalbi</h5>
+                                <span class="text-[11px] text-blue-200/70 block mt-0.5">Niat & Keyakinan Hati</span>
+                            </div>
+                            <div class="mt-2 text-xs font-semibold px-3 py-1 rounded-lg bg-blue-500/20 text-blue-300 border border-blue-400/30 group-hover:bg-blue-500 group-hover:text-slate-950 transition">
+                                Tanam Di Sini
+                            </div>
+                        </button>
+
+                        <!-- Cabang 2: Lisan -->
+                        <button onclick="submitAnswer('LISAN')" class="group glass-card hover:bg-amber-900/40 border-2 border-amber-500/40 hover:border-amber-400 p-4 rounded-2xl transition-all text-center flex flex-col items-center justify-center gap-2 active:scale-95 shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-comment-dots"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-amber-300 text-sm">Iqrarun bil Lisan</h5>
+                                <span class="text-[11px] text-amber-200/70 block mt-0.5">Ucapan & Perkataan</span>
+                            </div>
+                            <div class="mt-2 text-xs font-semibold px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                                Tanam Di Sini
+                            </div>
+                        </button>
+
+                        <!-- Cabang 3: Perbuatan -->
+                        <button onclick="submitAnswer('PERBUATAN')" class="group glass-card hover:bg-emerald-900/40 border-2 border-emerald-500/40 hover:border-emerald-400 p-4 rounded-2xl transition-all text-center flex flex-col items-center justify-center gap-2 active:scale-95 shadow-md">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl group-hover:scale-110 transition">
+                                <i class="fa-solid fa-hand-holding-heart"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-display font-bold text-emerald-300 text-sm">'Amalun bil Arkan</h5>
+                                <span class="text-[11px] text-emerald-200/70 block mt-0.5">Amalan / Perbuatan</span>
+                            </div>
+                            <div class="mt-2 text-xs font-semibold px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 group-hover:bg-emerald-500 group-hover:text-slate-950 transition">
+                                Tanam Di Sini
+                            </div>
+                        </button>
+
+                    </div>
+
+                    <!-- Graphic Base Tree Indicator -->
+                    <div class="mt-4 pt-3 border-t border-white/10 flex justify-between items-center text-xs text-slate-400">
+                        <span>Status Pohon Subur: <strong id="tree-growth-status" class="text-emerald-400">10% Tumbuh</strong></span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-leaf text-emerald-400"></i> Target: 10 Cabang</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. REKAP NILAI / SCORE SUMMARY SCREEN -->
+        <section id="screen-summary" class="hidden w-full max-w-3xl glass-panel rounded-3xl p-6 sm:p-8 transition-all duration-300">
+            <div class="text-center mb-6">
+                <div id="badge-icon-container" class="w-20 h-20 rounded-3xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center mx-auto mb-3 text-4xl shadow-lg animate-float">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="font-display text-3xl font-extrabold text-white">Hasil Evaluasi EduQuest</h2>
+                <p class="text-xs sm:text-sm text-slate-300">Syu'abul Iman - Cabang Kebaikan Keimanan</p>
+            </div>
+
+            <!-- Main Score Board -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <p class="text-xs text-slate-400 uppercase font-semibold mb-1">Nilai Akhir</p>
+                    <p id="summary-final-score" class="font-display font-black text-4xl text-amber-400">0</p>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <p class="text-xs text-slate-400 uppercase font-semibold mb-1">Predikat / Lencana</p>
+                    <p id="summary-badge-name" class="font-display font-bold text-lg text-emerald-300">Mumtaz (Sangat Baik)</p>
+                </div>
+                <div class="glass-card p-4 rounded-2xl text-center">
+                    <p class="text-xs text-slate-400 uppercase font-semibold mb-1">Akurasi Jawaban</p>
+                    <p id="summary-accuracy" class="font-display font-black text-4xl text-teal-300">0%</p>
+                </div>
+            </div>
+
+            <!-- Evaluasi Rincian Jawaban -->
+            <div class="mb-6">
+                <h3 class="font-display text-base font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-emerald-400"></i> Rincian Evaluasi Jawaban
+                </h3>
+                <div id="summary-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-2">
+                    <!-- Dynamic List of Evaluation -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+                <button onclick="switchScreen('screen-simulasi'); startNewGame();" class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold py-3.5 px-5 rounded-2xl transition text-center shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rotate-right"></i> Main Lagi
+                </button>
+                <button onclick="switchScreen('screen-materi')" class="flex-1 glass-card hover:bg-white/15 text-white font-bold py-3.5 px-5 rounded-2xl transition text-center border border-white/20 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book"></i> Ulas Materi
+                </button>
+                <button onclick="switchScreen('screen-menu')" class="glass-card hover:bg-white/15 text-slate-300 hover:text-white font-bold py-3.5 px-5 rounded-2xl transition text-center border border-white/20">
+                    <i class="fa-solid fa-house"></i> Menu
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-6xl mx-auto px-4 py-3 text-center text-xs text-slate-400">
+        Pohon Iman EduQuest &copy; 2026 - Media Pembelajaran PAI & Budi Pekerti Kelas X SMA
+    </footer>
+
+    <!-- MODAL GUIDE / PETUNJUK -->
+    <div id="modal-guide" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-md rounded-3xl p-6 border border-white/20 relative animate-float">
+            <button onclick="closeGuideModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-display text-xl font-bold text-white mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-circle-question text-emerald-400"></i> Cara Bermain
+            </h3>
+            <ul class="text-xs sm:text-sm text-slate-300 space-y-2.5 mb-6 leading-relaxed">
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">1.</span>
+                    <span>Baca amalan kebaikan yang tertera pada kartu pertanyaan.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">2.</span>
+                    <span>Pilih dan tanam amalan tersebut ke salah satu dari <strong>3 Ranah Utama Syu'abul Iman</strong> (Hati, Lisan, atau Perbuatan).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">3.</span>
+                    <span>Jawaban benar memberi <strong>+100 poin</strong> + Combo Bonus. Jawaban salah/kehabisan waktu mengurangi 1 Nyawa.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-bold">4.</span>
+                    <span>Selesaikan 10 soal untuk menumbuhkan Pohon Iman secara sempurna!</span>
+                </li>
+            </ul>
+            <button onclick="closeGuideModal()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl transition">
+                Saya Mengerti
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL EXIT CONFIRMATION -->
+    <div id="modal-exit" class="hidden fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-sm rounded-3xl p-6 border border-white/20 text-center">
+            <div class="w-14 h-14 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center mx-auto mb-3 text-2xl border border-red-500/30">
+                <i class="fa-solid fa-door-open"></i>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white mb-1">Keluar ke Menu Utama?</h3>
+            <p class="text-xs text-slate-300 mb-6">Progres permainan kamu saat ini akan direset.</p>
+            <div class="flex gap-3">
+                <button onclick="closeExitModal()" class="flex-1 glass-card hover:bg-white/10 text-slate-300 font-semibold py-2.5 rounded-xl transition text-xs">
+                    Batal
+                </button>
+                <button onclick="confirmExitToMenu()" class="flex-1 bg-red-500 hover:bg-red-400 text-white font-bold py-2.5 rounded-xl transition text-xs shadow-lg">
+                    Ya, Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT GAME LOGIC & AUDIO SYNTH -->
+    <script>
+        /* ==========================================================================
+           1. DATA SOAL SYU'ABUL IMAN (Fase F SMA: Skenario & Analisis Penerapan)
+           Ranah: HATI (Ma'rifatun bil Qalbi), LISAN (Iqrarun bil Lisan), PERBUATAN ('Amalun bil Arkan)
+           ========================================================================== */
+        const QUESTION_DATABASE = [
+            {
+                id: 1,
+                text: "Memiliki keikhlasan niat semata-mata mengharap ridha Allah SWT saat mengorganisir kegiatan bakti sosial sekolah.",
+                domain: "HATI",
+                icon: "fa-heart",
+                explanation: "Menata keikhlasan dan niat di dalam batin sebelum beramal merupakan bagian dari cabang iman qalbu (Ma'rifatun bil Qalbi)."
+            },
+            {
+                id: 2,
+                text: "Menyaring informasi di media sosial dan menolak menyebarkan berita bohong (hoaks) yang memicu perpecahan.",
+                domain: "LISAN",
+                icon: "fa-comment-dots",
+                explanation: "Menjaga kebenaran ucapan dan narasi publik adalah wujud penegakan cabang iman melalui lisan (Iqrarun bil Lisan)."
+            },
+            {
+                id: 3,
+                text: "Membantu menyeberangkan jalan bagi penyandang disabilitas dan lansia di area sekitar tempat tinggal.",
+                domain: "PERBUATAN",
+                icon: "fa-hand-holding-hand",
+                explanation: "Tindakan nyata menolong sesama merupakan bentuk amalan anggota badan ('Amalun bil Arkan)."
+            },
+            {
+                id: 4,
+                text: "Memiliki rasa malu (Al-Haya') untuk berbuat kecurangan akademik seperti mencontek saat ujian akhir sekolah.",
+                domain: "HATI",
+                icon: "fa-shield-halved",
+                explanation: "Rasa malu untuk melakukan perbuatan maksiat/tercela berakar kuat dalam batin (Ma'rifatun bil Qalbi)."
+            },
+            {
+                id: 5,
+                text: "Mengajarkan Al-Qur'an dan membaca kalimat-kalimat Thayyibah untuk menenangkan suasana kelas.",
+                domain: "LISAN",
+                icon: "fa-book-quran",
+                explanation: "Pengajaran dan penuturan ayat-ayat suci merupakan pengamalan iman dimensi lisan."
+            },
+            {
+                id: 6,
+                text: "Membayar zakat maal tepat waktu dan mendistribusikannya secara langsung kepada kaum dhuafa.",
+                domain: "PERBUATAN",
+                icon: "fa-hand-holding-dollar",
+                explanation: "Pelaksanaan ibadah harta dan pertolongan fisik termasuk amalan perbuatan anggota badan."
+            },
+            {
+                id: 7,
+                text: "Tawakal dan tetap bersabar serta tidak berprasangka buruk (husnuzzan) ketika tertimpa musibah kegagalan.",
+                domain: "HATI",
+                icon: "fa-face-smile-beam",
+                explanation: "Sikap prasangka baik, ridha, dan sabar merupakan penataan batiniah dalam qalbu."
+            },
+            {
+                id: 8,
+                text: "Menasihati teman yang sedang berselisih dengan gaya tutur bahasa yang santun, adem, dan damai.",
+                domain: "LISAN",
+                icon: "fa-comments",
+                explanation: "Mendamaikan pihak berkonflik melalui lisan yang baik adalah cabang iman dimensi lisan."
+            },
+            {
+                id: 9,
+                text: "Menjaga kelestarian lingkungan hidup dengan aktif menanam pohon dan membersihkan alur sungai.",
+                domain: "PERBUATAN",
+                icon: "fa-tree",
+                explanation: "Menjaga lingkungan dari kerusakan merupakan manifestasi amalan nyata anggota tubuh."
+            },
+            {
+                id: 10,
+                text: "Membersihkan hati dari sifat dengki dan iri atas pencapaian dan prestasi teman sejawat.",
+                domain: "HATI",
+                icon: "fa-eye-slash",
+                explanation: "Membersihkan hati dari penyakit batin adalah cabang keimanan qalbu."
+            },
+            {
+                id: 11,
+                text: "Mengucapkan salam dan mendoakan kebaikan bagi sesama muslim saat berpapasan di jalan.",
+                domain: "LISAN",
+                icon: "fa-bullhorn",
+                explanation: "Menyampaikan salam serta doa dilakukan secara lisan."
+            },
+            {
+                id: 12,
+                text: "Merawat dan berbakti kepada orang tua (Birrul Walidain) dengan membantu kebutuhan sehari-hari mereka.",
+                domain: "PERBUATAN",
+                icon: "fa-people-roof",
+                explanation: "Berbakti kepada orang tua diwujudkan lewat pelayanan dan perbuatan fisik."
+            }
+        ];
+
+        /* ==========================================================================
+           2. WEB AUDIO API SYNTHESIZER (Tanpa File Eksternal)
+           ========================================================================== */
+        let audioCtx = null;
+        let isAudioMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+        }
+
+        // SFX Play Function using Oscillators
+        function playSound(type) {
+            if (isAudioMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                // Short click sound
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+
+            } else if (type === 'correct') {
+                // Chime Arpeggio sound for correct answer
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + (idx * 0.06));
+                    gain.gain.setValueAtTime(0.2, now + (idx * 0.06));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.06) + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + (idx * 0.06));
+                    osc.stop(now + (idx * 0.06) + 0.25);
+                });
+
+            } else if (type === 'wrong') {
+                // Low buzzer sound for wrong answer
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+
+            } else if (type === 'gameover') {
+                // Descending tone for game over
+                [300, 240, 180, 120].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(freq, now + (idx * 0.12));
+                    gain.gain.setValueAtTime(0.2, now + (idx * 0.12));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.12) + 0.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + (idx * 0.12));
+                    osc.stop(now + (idx * 0.12) + 0.2);
+                });
+            }
+        }
+
+        // Audio Toggle Switch
+        function toggleAudio() {
+            initAudio();
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+
+            if (isAudioMuted) {
+                icon.className = 'fa-solid fa-volume-xmark text-slate-400';
+                label.innerText = 'SFX OFF';
+            } else {
+                icon.className = 'fa-solid fa-volume-high text-emerald-400';
+                label.innerText = 'SFX ON';
+                playSound('click');
+            }
+        }
+
+        /* ==========================================================================
+           3. GAME STATE MANAGEMENT & CONTROLLER
+           ========================================================================== */
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let hearts = 3;
+        let combo = 0;
+        let timerInterval = null;
+        let timeLeft = 15;
+        let userAnswersHistory = [];
+
+        // Switch Screen Logic
+        function switchScreen(screenId) {
+            playSound('click');
+            const screens = ['screen-menu', 'screen-materi', 'screen-simulasi', 'screen-summary'];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            // Toggle Global Home Icon visibility
+            const homeBtn = document.getElementById('btn-global-home');
+            if (screenId === 'screen-simulasi') {
+                homeBtn.classList.remove('hidden');
+            } else {
+                homeBtn.classList.add('hidden');
+            }
+        }
+
+        // Start New Game Session
+        function startNewGame() {
+            // Shuffle array Questions
+            currentQuestions = [...QUESTION_DATABASE].sort(() => Math.random() - 0.5).slice(0, 10);
+            currentIndex = 0;
+            score = 0;
+            hearts = 3;
+            combo = 0;
+            userAnswersHistory = [];
+
+            updateDashboardUI();
+            loadQuestion();
+        }
+
+        // Load Question Item
+        function loadQuestion() {
+            if (currentIndex >= currentQuestions.length || hearts <= 0) {
+                endGameSession();
+                return;
+            }
+
+            const q = currentQuestions[currentIndex];
+            
+            // UI elements update
+            document.getElementById('quest-text').innerText = `"${q.text}"`;
+            document.getElementById('quest-icon').className = `fa-solid ${q.icon}`;
+            document.getElementById('game-progress').innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
+            
+            // Tree Growth status
+            const growthPercent = Math.round((currentIndex / currentQuestions.length) * 100);
+            document.getElementById('tree-growth-status').innerText = `${growthPercent}% Tumbuh`;
+
+            // Reset Timer
+            resetTimer();
+        }
+
+        // Reset Timer for each Question (15 sec)
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 15;
+            document.getElementById('game-timer').innerText = `${timeLeft}s`;
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('game-timer').innerText = `${timeLeft}s`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        // Time Out Handler
+        function handleTimeOut() {
+            playSound('wrong');
+            const q = currentQuestions[currentIndex];
+            combo = 0;
+            hearts--;
+
+            userAnswersHistory.push({
+                question: q.text,
+                userDomain: 'Waktu Habis',
+                correctDomain: q.domain,
+                isCorrect: false,
+                explanation: q.explanation
+            });
+
+            triggerShakeCard();
+            updateDashboardUI();
+
+            setTimeout(() => {
+                currentIndex++;
+                loadQuestion();
+            }, 800);
+        }
+
+        // Submit Answer Button Handler
+        function submitAnswer(selectedDomain) {
+            clearInterval(timerInterval);
+            const q = currentQuestions[currentIndex];
+            const isCorrect = (selectedDomain === q.domain);
+
+            if (isCorrect) {
+                playSound('correct');
+                combo++;
+                const comboBonus = (combo > 1) ? (combo * 20) : 0;
+                score += 100 + comboBonus;
+            } else {
+                playSound('wrong');
+                combo = 0;
+                hearts--;
+                triggerShakeCard();
+            }
+
+            userAnswersHistory.push({
+                question: q.text,
+                userDomain: selectedDomain,
+                correctDomain: q.domain,
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            updateDashboardUI();
+
+            setTimeout(() => {
+                currentIndex++;
+                loadQuestion();
+            }, 600);
+        }
+
+        // Card Shake Animation Trigger
+        function triggerShakeCard() {
+            const card = document.getElementById('quest-card');
+            card.classList.add('animate-shake', 'border-red-500');
+            setTimeout(() => {
+                card.classList.remove('animate-shake', 'border-red-500');
+            }, 400);
+        }
+
+        // Dashboard UI Updates
+        function updateDashboardUI() {
+            document.getElementById('game-score').innerText = score;
+            
+            // Combo Badge UI
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                comboBadge.classList.remove('hidden');
+                document.getElementById('combo-count').innerText = `${combo}x`;
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+
+            // Hearts Render
+            const heartsContainer = document.getElementById('game-hearts');
+            heartsContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < hearts) {
+                    heartsContainer.innerHTML += '<i class="fa-solid fa-heart"></i>';
+                } else {
+                    heartsContainer.innerHTML += '<i class="fa-regular fa-heart opacity-30"></i>';
+                }
+            }
+        }
+
+        // End Game Session & Show Summary
+        function endGameSession() {
+            clearInterval(timerInterval);
+            if (hearts <= 0) {
+                playSound('gameover');
+            } else {
+                playSound('correct');
+            }
+
+            switchScreen('screen-summary');
+
+            // Render Final Scores
+            document.getElementById('summary-final-score').innerText = score;
+            
+            // Calculate Accuracy
+            const correctCount = userAnswersHistory.filter(a => a.isCorrect).length;
+            const accuracy = Math.round((correctCount / currentQuestions.length) * 100);
+            document.getElementById('summary-accuracy').innerText = `${accuracy}%`;
+
+            // Lencana & Predikat Logic
+            const badgeIcon = document.getElementById('badge-icon-container');
+            const badgeName = document.getElementById('summary-badge-name');
+
+            if (accuracy >= 80) {
+                badgeIcon.className = "w-20 h-20 rounded-3xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center mx-auto mb-3 text-4xl shadow-lg animate-float";
+                badgeIcon.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                badgeName.innerText = "Mumtaz (Penjaga Pohon Iman)";
+            } else if (accuracy >= 60) {
+                badgeIcon.className = "w-20 h-20 rounded-3xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto mb-3 text-4xl shadow-lg animate-float";
+                badgeIcon.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                badgeName.innerText = "Jayyid (Penumat Cabang)";
+            } else {
+                badgeIcon.className = "w-20 h-20 rounded-3xl bg-blue-500/20 border border-blue-400/40 text-blue-400 flex items-center justify-center mx-auto mb-3 text-4xl shadow-lg animate-float";
+                badgeIcon.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+                badgeName.innerText = "Mubtadi (Perlu Belajar)";
+            }
+
+            // Render Rincian Evaluasi Jawaban
+            const listContainer = document.getElementById('summary-list');
+            listContainer.innerHTML = '';
+
+            userAnswersHistory.forEach((item, idx) => {
+                const statusIcon = item.isCorrect 
+                    ? '<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>' 
+                    : '<i class="fa-solid fa-circle-xmark text-red-400 text-lg"></i>';
+
+                const cardBg = item.isCorrect ? 'border-emerald-500/30' : 'border-red-500/30';
+
+                listContainer.innerHTML += `
+                    <div class="glass-card p-3.5 rounded-xl border ${cardBg} text-xs">
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <span class="font-bold text-white">${idx + 1}. ${item.question}</span>
+                            ${statusIcon}
+                        </div>
+                        <div class="text-slate-300 flex flex-wrap gap-2 mb-1">
+                            <span>Jawaban Kamu: <strong class="${item.isCorrect ? 'text-emerald-300' : 'text-red-300'}">${item.userDomain}</strong></span>
+                            ${!item.isCorrect ? `<span>(Kunci: <strong class="text-emerald-300">${item.correctDomain}</strong>)</span>` : ''}
+                        </div>
+                        <p class="text-[11px] text-slate-400 italic">${item.explanation}</p>
+                    </div>
+                `;
+            });
+        }
+
+        /* ==========================================================================
+           4. MODAL & GUIDE CONTROLLERS
+           ========================================================================== */
+        function openGuideModal() {
+            playSound('click');
+            document.getElementById('modal-guide').classList.remove('hidden');
+        }
+
+        function closeGuideModal() {
+            playSound('click');
+            document.getElementById('modal-guide').classList.add('hidden');
+        }
+
+        function showExitModal() {
+            playSound('click');
+            document.getElementById('modal-exit').classList.remove('hidden');
+        }
+
+        function closeExitModal() {
+            playSound('click');
+            document.getElementById('modal-exit').classList.add('hidden');
+        }
+
+        function confirmExitToMenu() {
+            clearInterval(timerInterval);
+            closeExitModal();
+            switchScreen('screen-menu');
+        }
+
+        // Global Event listener for keyboard shortcuts (Accessibility)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeGuideModal();
+                closeExitModal();
+            }
+        });
+    </script>
+</body>
+</html>
